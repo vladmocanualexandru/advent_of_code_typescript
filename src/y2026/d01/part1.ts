@@ -1,4 +1,22 @@
-export function part1(): number {
-  console.log("Running part 1 solution");
-  return 0;
+import { loadNumberPerRow } from "../../dataUtils.js";
+
+export function part1(dataPath: string): number {
+  const data = loadNumberPerRow(dataPath);
+  const counts: Record<number, number> = {};
+
+  for (let nr of data) {
+    if (!counts[nr]) {
+      counts[nr] = 1;
+    } else {
+      counts[nr]++;
+    }
+  }
+
+  const tuples = Object.entries(counts);
+  tuples.sort((a, b) => b[1] - a[1]);
+
+  const result =
+    Number(tuples[0][0]) * Number(tuples[1][0]) * Number(tuples[2][0]);
+
+  return result;
 }

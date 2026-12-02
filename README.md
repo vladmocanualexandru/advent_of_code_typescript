@@ -4,7 +4,6 @@ Solutions for [Advent of Code](https://adventofcode.com/) puzzles, written in Ty
 
 > **AI usage note:** AI was used only as a search engine, as a quick inline refactoring tool and to maintain this `README.md` file.
 
-
 ## Prerequisites
 
 - **Node.js 22.14.0** (pinned in `.nvmrc`)
@@ -28,7 +27,7 @@ nvm use
 2. Create the runner config file in your home directory, using the template as a starting point:
 
    ```bash
-   cp .aoc_config.json.TEMPLATE ~/.aoc_config.json
+   cp templates/.aoc_config.json.TEMPLATE ~/.aoc_config.json
    ```
 
    Then edit `~/.aoc_config.json` to select a puzzle:
@@ -42,12 +41,12 @@ nvm use
    }
    ```
 
-   | Field  | Format                     | Description                                  |
-   | ------ | -------------------------- | -------------------------------------------- |
-   | `year` | `y2020`, `y2021`, ...      | Puzzle year                                  |
-   | `day`  | `d01`, `d02`, ...          | Puzzle day (zero-padded)                     |
-   | `part` | `part1` or `part2`         | Puzzle part                                  |
-   | `mode` | `sample` or `input`        | Run against sample data or your real input   |
+   | Field  | Format                | Description                                |
+   | ------ | --------------------- | ------------------------------------------ |
+   | `year` | `y2020`, `y2021`, ... | Puzzle year                                |
+   | `day`  | `d01`, `d02`, ...     | Puzzle day (zero-padded)                   |
+   | `part` | `part1` or `part2`    | Puzzle part                                |
+   | `mode` | `sample` or `input`   | Run against sample data or your real input |
 
 3. Add your puzzle input. Inputs are personal to each Advent of Code account and are git-ignored, so place them manually:
 
@@ -63,6 +62,15 @@ Build and run the puzzle selected in `~/.aoc_config.json`:
 ```bash
 npm run dev
 ```
+
+The runner passes the solution the path to its data file (`data/<year>/<day>/<mode>.data`) and prints the returned value:
+
+```
+Running solution for y2026/d01/part1 with sample data...
+Result: 42
+```
+
+Run commands from the repository root — data paths are resolved relative to the current working directory.
 
 ### Overriding the config from the command line
 
@@ -88,53 +96,84 @@ npm run dev y2026 d01 part1 input   # set everything
 
 ### Scripts
 
-| Command         | Description                                  |
-| --------------- | -------------------------------------------- |
-| `npm run build` | Compile TypeScript from `src/` into `dist/`  |
-| `npm start`     | Run the compiled code in `dist/`             |
-| `npm run dev`   | Compile, then run                            |
+| Command         | Description                                 |
+| --------------- | ------------------------------------------- |
+| `npm run build` | Compile TypeScript from `src/` into `dist/` |
+| `npm start`     | Run the compiled code in `dist/`            |
+| `npm run dev`   | Compile, then run                           |
 
 ## Project structure
 
 ```
 .
 ├── data/
-│   └── y2026/d01/
-│       ├── sample.data
-│       └── input.data          # git-ignored
+│   └── y2026/
+│       ├── d01/
+│       │   ├── sample.data
+│       │   └── input.data      # git-ignored
+│       └── d02/
 ├── src/
-│   ├── index.ts                # entry point: reads config + CLI args, runs a solution
+│   ├── index.ts                # entry point: reads config + CLI args, runs a solution, prints the result
 │   ├── config.ts               # reads/writes ~/.aoc_config.json
 │   ├── aggregator.ts           # maps "year/day/part" keys to solution functions
-│   └── y2026/d01/
-│       ├── part1.ts
-│       └── part2.ts
-├── .aoc_config.json.TEMPLATE
+│   ├── dataUtils.ts            # helpers for loading puzzle data
+│   └── y2026/
+│       ├── d01/
+│       │   ├── part1.ts
+│       │   └── part2.ts
+│       └── d02/
+├── templates/
+│   ├── .aoc_config.json.TEMPLATE
+│   ├── part1.ts.TEMPLATE
+│   └── part2.ts.TEMPLATE
 ├── package.json
 └── tsconfig.json
 ```
 
+## Loading data
+
+Each solution receives `dataPath` and can use the helpers in `src/dataUtils.ts`:
+
+| Helper                       | Returns                                       |
+| ---------------------------- | --------------------------------------------- |
+| `loadRaw(dataPath)`          | The whole file as a single string             |
+| `loadLines(dataPath)`        | An array of lines (split on `\n`)             |
+| `loadNumberPerRow(dataPath)` | An array of numbers, one per line             |
+
 ## Adding a new solution
 
-1. Create the solution files, e.g. `src/y2026/d02/part1.ts`:
+1. Create the solution files from the templates, e.g. for day 3:
+
+   ```bash
+   mkdir -p src/y2026/d03
+   cp templates/part1.ts.TEMPLATE src/y2026/d03/part1.ts
+   cp templates/part2.ts.TEMPLATE src/y2026/d03/part2.ts
+   ```
+
+   Each template exports a function that takes the data file path and returns the answer:
 
    ```ts
-   export function part1(mode: string): number {
-     // mode is "sample" or "input"
-     return 0;
+   import { loadRaw, loadLines, loadNumberPerRow } from "../../dataUtils.js";
+
+   export function part1(dataPath: string): number {
+     let result = -1;
+
+     return result;
    }
    ```
 
-2. Add the data files under `data/y2026/d02/` (`sample.data`, `input.data`).
+2. Add the data files under `data/y2026/d03/` (`sample.data`, `input.data`).
 
-3. Register the solution in `src/aggregator.ts`:
+3. Register both parts in `src/aggregator.ts`:
 
    ```ts
-   import { part1 as part1_2026_d02 } from "./y2026/d02/part1.js";
+   import { part1 as part1_2026_d03 } from "./y2026/d03/part1.js";
+   import { part2 as part2_2026_d03 } from "./y2026/d03/part2.js";
 
    export const SOLUTION_MAPPING: Record<string, SolutionFunction> = {
      // ...
-     "y2026/d02/part1": part1_2026_d02,
+     "y2026/d03/part1": part1_2026_d03,
+     "y2026/d03/part2": part2_2026_d03,
    };
    ```
 
@@ -143,5 +182,5 @@ npm run dev y2026 d01 part1 input   # set everything
 4. Run it:
 
    ```bash
-   npm run dev -- y2026 d02 part1 sample
+   npm run dev y2026 d03 part1 sample
    ```

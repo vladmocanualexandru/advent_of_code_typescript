@@ -1,38 +1,42 @@
-import { argv } from 'process';
+import { argv } from "process";
 import { readConfig, writeConfig } from "./config.js";
 import { SOLUTION_MAPPING } from "./aggregator.js";
 
-function main(){
-    const args = argv.slice(2);
+function main() {
+  const args = argv.slice(2);
 
-    let config = readConfig();
+  let config = readConfig();
 
-    if (args.length > 0) {
-        for (let arg of args) {
-            if (arg.startsWith("y")) {
-                config.year = arg;
-            } else if (arg.startsWith("d")) {
-                config.day = arg;
-            } else if (arg.startsWith("part")) {
-                config.part = arg;
-            } else if (arg === "sample" || arg === "input") {
-                config.mode = arg;
-            }
-        }
-
-        writeConfig(config);
+  if (args.length > 0) {
+    for (let arg of args) {
+      if (arg.startsWith("y")) {
+        config.year = arg;
+      } else if (arg.startsWith("d")) {
+        config.day = arg;
+      } else if (arg.startsWith("part")) {
+        config.part = arg;
+      } else if (arg === "sample" || arg === "input") {
+        config.mode = arg;
+      }
     }
 
-    const solutionKey = `${config.year}/${config.day}/${config.part}`;
+    writeConfig(config);
+  }
 
-    console.log(`Running solution for ${solutionKey} with ${config.mode} data...`);
+  const solutionKey = `${config.year}/${config.day}/${config.part}`;
+  const dataPath = `data/${config.year}/${config.day}/${config.mode}.data`;
 
-    const solutionFunction = SOLUTION_MAPPING[solutionKey];
-    if (solutionFunction) {
-        solutionFunction(config.mode);
-    } else {
-        console.error(`Solution not found for ${solutionKey}`);
-    }
+  console.log(
+    `Running solution for ${solutionKey} with ${config.mode} data...`,
+  );
+
+  const solutionFunction = SOLUTION_MAPPING[solutionKey];
+  if (solutionFunction) {
+    const result = solutionFunction(dataPath);
+    console.log(`Result: ${result}`);
+  } else {
+    console.error(`Solution not found for ${solutionKey}`);
+  }
 }
 
 main();
