@@ -1,0 +1,6 @@
+{
+    "year":"y2020|y2021|...",
+    "day":"d01|d02|...",
+    "part":"part1|part2",
+    "mode":"sample|input"
+}

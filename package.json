@@ -1,0 +1,30 @@
+{
+  "name": "advent_of_code_typescript",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "build": "npx tsc",
+    "start": "node dist/index.js",
+    "dev": "npx tsc && node dist/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vladmocanualexandru/advent_of_code_typescript.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/vladmocanualexandru/advent_of_code_typescript/issues"
+  },
+  "homepage": "https://github.com/vladmocanualexandru/advent_of_code_typescript#readme",
+  "description": "",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "os": "^0.1.2",
+    "path": "^0.12.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
