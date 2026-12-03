@@ -1,4 +1,4 @@
-import { loadLines} from "../../dataUtils.js";
+import { loadLines } from "../../dataUtils.js";
 import { negativeModulo } from "../../mathUtils.js";
 
 /*
@@ -9,14 +9,14 @@ import { negativeModulo } from "../../mathUtils.js";
   - else, +negativeModulo(nextColor-currentColor, 6); currentColor = nextColor
 */
 
-const COLOR_DISTANCE_MAP : Record<string, number> = {
-  "r": 0,
-  "o": 1,
-  "y": 2,
-  "g": 3,
-  "b": 4,
-  "v": 5
-}
+const COLOR_DISTANCE_MAP: Record<string, number> = {
+  r: 0,
+  o: 1,
+  y: 2,
+  g: 3,
+  b: 4,
+  v: 5,
+};
 
 function parseDataEntry(entry: string): number {
   console.log(`Parsing entry: ${entry}`);
@@ -33,7 +33,6 @@ function parseDataEntry(entry: string): number {
     } else {
       result += 6;
     }
-    
   }
 
   console.log(`Parsed result: ${result}`);
@@ -44,9 +43,9 @@ function parseDataEntry(entry: string): number {
 export function part1(dataPath: string): number {
   let result = -1;
 
-  const data:string|string[] = loadLines(dataPath) as string[];
+  const data: string | string[] = loadLines(dataPath) as string[];
 
-  for (const entry of Array.isArray(data)?data:[data]) {
+  for (const entry of Array.isArray(data) ? data : [data]) {
     result = parseDataEntry(entry);
   }
 

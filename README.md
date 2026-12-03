@@ -117,6 +117,7 @@ npm run dev y2026 d01 part1 input   # set everything
 │   ├── config.ts               # reads/writes ~/.aoc_config.json
 │   ├── aggregator.ts           # maps "year/day/part" keys to solution functions
 │   ├── dataUtils.ts            # helpers for loading puzzle data
+│   ├── mathUtils.ts            # shared math helpers
 │   └── y2026/
 │       ├── d01/
 │       │   ├── part1.ts
@@ -134,11 +135,25 @@ npm run dev y2026 d01 part1 input   # set everything
 
 Each solution receives `dataPath` and can use the helpers in `src/dataUtils.ts`:
 
-| Helper                       | Returns                                       |
-| ---------------------------- | --------------------------------------------- |
-| `loadRaw(dataPath)`          | The whole file as a single string             |
-| `loadLines(dataPath)`        | An array of lines (split on `\n`)             |
-| `loadNumberPerRow(dataPath)` | An array of numbers, one per line             |
+| Helper                       | Returns                           |
+| ---------------------------- | --------------------------------- |
+| `loadRaw(dataPath)`          | The whole file as a single string |
+| `loadLines(dataPath)`        | An array of lines (split on `\n`) |
+| `loadNumberPerRow(dataPath)` | An array of numbers, one per line |
+
+## Math helpers
+
+Shared math helpers live in `src/mathUtils.ts`:
+
+| Helper                 | Returns                                                                                |
+| ---------------------- | -------------------------------------------------------------------------------------- |
+| `negativeModulo(a, b)` | `a` modulo `b`, always in the range `[0, b)` (unlike `%`, which keeps the sign of `a`) |
+
+```ts
+import { negativeModulo } from "../../mathUtils.js";
+
+negativeModulo(-1, 100); // 99
+```
 
 ## Adding a new solution
 
