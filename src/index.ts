@@ -1,6 +1,7 @@
 import { argv } from "process";
 import { readConfig, writeConfig } from "./config.js";
 import { SOLUTION_MAPPING } from "./aggregator.js";
+import fs from "fs";
 
 function main() {
   const args = argv.slice(2);
@@ -24,16 +25,28 @@ function main() {
   }
 
   const solutionKey = `${config.year}/${config.day}/${config.part}`;
-  const dataPath = `data/${config.year}/${config.day}/${config.mode}.data`;
+  const dataPathFolder = `./data/${config.year}/${config.day}`;
 
   console.log(
     `Running solution for ${solutionKey} with ${config.mode} data...`,
   );
 
   const solutionFunction = SOLUTION_MAPPING[solutionKey];
+
   if (solutionFunction) {
-    const result = solutionFunction(dataPath);
-    console.log(`Result: ${result}`);
+    const dataPaths = [];
+    
+    if (config.mode === "input") {
+      dataPaths.push(`${dataPathFolder}/input.data`);
+    } else if (config.mode === "sample") {
+      fs.readdirSync(dataPathFolder).forEach((file) => {
+        if (file.startsWith("sample")) {
+          dataPaths.push(`${dataPathFolder}/${file}`);
+        }
+      });
+    }
+
+    solutionFunction(dataPaths);
   } else {
     console.error(`Solution not found for ${solutionKey}`);
   }
