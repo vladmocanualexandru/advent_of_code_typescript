@@ -47,3 +47,17 @@ export function loadNumberPerRow(dataPaths: string[]) {
 
   return dataSets;
 }
+
+export function loadTokensPerRow(dataPaths: string[], splitString: string) {
+  const rawDataSets = loadRaw(dataPaths);
+  const dataSets = [];
+
+  for (const rawData of rawDataSets) {
+    dataSets.push({
+      data: rawData.data.split("\n").map((line:string) => line.split(splitString)),
+      filename: rawData.filename
+    });
+  }
+
+  return dataSets;
+}
