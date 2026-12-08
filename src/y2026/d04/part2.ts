@@ -1,24 +1,45 @@
-import { loadRaw, loadLines, loadNumberPerRow } from "../../dataUtils.js";
+/*
+  The goal is to join all data codes into a single code and find the shortest sequence of characters that repeated generates it. 
+  
+  The solution identical to part 1 but instead of using multiple codes and adding the length of all instructions, 
+  there is only one code and the result is that instruction length.
+  
+*/
 
-function processData(data: any): void {
-  let result = 0;
+function buildInstruction(instruction: string, code: string) : string|null {
+  let instructionChars : string[] = instruction.split('');
 
-  console.log('Processing:', data);
+  for (let i = 0; i < code.length; i++) {
+    if (instructionChars[i] === '?') {
+      instructionChars[i] = code[i];
+    } else if (code[i] != '?' && instructionChars[i]!=code[i]) {
+      return null;
+    }
+  }
 
-  console.log(`Result: ${result}`);
-
+  return instructionChars.join('');
 }
 
-export function part2(dataPaths: string[]): void {
+export function solution(data: any): any {
+  let result = 0;
 
-  const dataSet = loadRaw(dataPaths);
+  const code = data.join("");
 
-  for (const dataIndex in dataSet) {
-    const data = dataSet[dataIndex];
+  for (let instSize = 1; instSize <=code.length; instSize++) {
+      let instruction = code.slice(0, instSize);
 
-    console.log(`\nIteration #${dataIndex}`);
-    console.log(data);
+      for (let i = instSize; i<code.length; i+=instSize) {
+        instruction = buildInstruction(instruction, code.slice(i, i+instSize));
+        if (instruction === null) {
+          break;
+        }
+      }
 
-    processData(data);
+      if (instruction !== null) {
+        result += instSize;
+        break;
+      }
   }
+
+  return result;
 }

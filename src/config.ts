@@ -5,8 +5,8 @@ import fs from "fs";
 export type Config = {
   year: string;
   day: string;
-  part: string;
-  mode: string;
+  part: "part1" | "part2";
+  mode: "sample" | "input";
 };
 
 function validateConfig(config: any): Config {

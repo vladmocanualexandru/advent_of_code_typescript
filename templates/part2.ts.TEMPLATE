@@ -1,24 +1,11 @@
-import { loadRaw, loadLines, loadNumberPerRow } from "../../dataUtils.js";
+/*
+*/
 
-function processData(data: any): void {
-  let result = 0;
+export function solution(data: any): any {
+  let result = null;
 
-  console.log('Processing:', data);
+  console.log(`TODO: implement solution for part 2`);
+  console.log(data.slice(0,10));
 
-  console.log(`Result: ${result}`);
-
-}
-
-export function part2(dataPaths: string[]): void {
-
-  const dataSet = loadRaw(dataPaths);
-
-  for (const dataIndex in dataSet) {
-    const data = dataSet[dataIndex];
-
-    console.log(`\nIteration #${dataIndex}`);
-    console.log(data);
-
-    processData(data);
-  }
+  return result;
 }

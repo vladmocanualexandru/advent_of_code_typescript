@@ -14,7 +14,7 @@ function main() {
         config.year = arg;
       } else if (arg.startsWith("d")) {
         config.day = arg;
-      } else if (arg.startsWith("part")) {
+      } else if (arg === "part1" || arg === "part2") {
         config.part = arg;
       } else if (arg === "sample" || arg === "input") {
         config.mode = arg;
@@ -24,11 +24,11 @@ function main() {
     writeConfig(config);
   }
 
-  const solutionKey = `${config.year}/${config.day}/${config.part}`;
+  const solutionKey = `${config.year}/${config.day}`;
   const dataPathFolder = `./data/${config.year}/${config.day}`;
 
   console.log(
-    `Running solution for ${solutionKey} with ${config.mode} data...`,
+    `Running solution for ${solutionKey}/${config.part} with ${config.mode} data...`,
   );
 
   const solutionFunction = SOLUTION_MAPPING[solutionKey];
@@ -46,7 +46,7 @@ function main() {
       });
     }
 
-    solutionFunction(dataPaths);
+    solutionFunction(config.part,dataPaths);
   } else {
     console.error(`Solution not found for ${solutionKey}`);
   }
